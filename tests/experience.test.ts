@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {parsePreferences,feedback} from '../src/experience.ts';
+test('experience preferences default safely and persist valid options',()=>{assert.deepEqual(parsePreferences('bad'),{sound:false,motion:true});assert.deepEqual(parsePreferences('{"sound":true,"motion":false}'),{sound:true,motion:false});assert.deepEqual(parsePreferences('{"sound":"true"}'),{sound:false,motion:true});});
+test('feedback only on confirmed progress',()=>{const p={ply:1,winner:null,stage:0};assert.equal(feedback(null,p),null);assert.equal(feedback(p,p),null);assert.equal(feedback(p,{...p,ply:2}),'move');assert.equal(feedback(p,{...p,stage:1}),'step');assert.equal(feedback(p,{...p,winner:0}),'win');});

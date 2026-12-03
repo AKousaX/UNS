@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {newEscape} from '../src/escape.ts';import {adventure,route,achievements} from '../src/adventure.ts';
+test('story deterministic and varied',()=>{assert.deepEqual(adventure(newEscape('easy',1)),adventure(newEscape('hard',1)));assert.notEqual(adventure(newEscape('easy',1)).title,adventure(newEscape('easy',2)).title);});
+test('map and achievements follow shared state',()=>{const s=newEscape('easy',1);assert.deepEqual(route({...s,stage:1}).map(x=>x.status),['done','current','locked']);assert.equal(achievements(s).length,0);assert.equal(achievements({...s,stage:3,complete:true}).length,3);assert.equal(achievements({...s,stage:3,complete:true,hints:1,attempts:1}).length,1);});

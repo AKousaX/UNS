@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {validRoomId,readRoom,saveRoom,canSend} from '../src/roomSession.ts';
+const id='12345678-1234-1234-1234-123456789abc';
+test('room resume is scoped to account and invalid IDs rejected',()=>{const map=new Map<string,string>();const storage={getItem:(k:string)=>map.get(k)??null,setItem:(k:string,v:string)=>{map.set(k,v)},removeItem:(k:string)=>{map.delete(k)}};saveRoom(storage,'a',id);assert.equal(readRoom(storage,'a'),id);assert.equal(readRoom(storage,'b'),'');assert.equal(validRoomId('../bad'),false);saveRoom(storage,'a','');assert.equal(readRoom(storage,'a'),'');});
+test('online actions require confirmed state and membership',()=>{assert.equal(canSend(true,true,true,false),true);for(const args of [[false,true,true,false],[true,false,true,false],[true,true,false,false],[true,true,true,true]] as const)assert.equal(canSend(...args),false);});

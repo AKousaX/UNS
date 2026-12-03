@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {emptyInventory,inspectItem,useTool,toolLocation,toolFor} from '../src/inventory.ts';
+test('tools are distinct from clue location and required to unlock',()=>{for(let i=0;i<3;i++){assert.notEqual(toolLocation(i),i);assert.equal(useTool(emptyInventory).unlocked,false);assert.equal(inspectItem(emptyInventory,i,i).collected,false);assert.equal(useTool(inspectItem(emptyInventory,toolLocation(i),i)).unlocked,true);}});
+test('tools rotate between stages and roles',()=>{assert.equal(new Set([0,1,2].map(i=>toolFor(i,0))).size,3);assert.notEqual(toolFor(0,0),toolFor(0,1));});

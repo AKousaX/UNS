@@ -1,0 +1,45 @@
+/* Mobile layout overrides; keep pinch zoom and native scrolling available. */
+.workspace {
+  width: 100%; min-width: 0;
+  padding-top: max(16px, env(safe-area-inset-top));
+  padding-left: max(clamp(10px, 3vw, 24px), env(safe-area-inset-left));
+  padding-right: max(clamp(10px, 3vw, 24px), env(safe-area-inset-right));
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+.workspace input:not([type=checkbox]), .workspace select {font-size:16px; min-height:44px;}
+.workspace button {min-width:0; overflow-wrap:anywhere;}
+.workspace .scores > div {min-width:0;}
+.experience-settings summary {min-height:44px;}
+.experience-settings label {min-height:44px;}
+.role-switch {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.role-switch button[aria-pressed=true] {outline:2px solid #e5c28d;outline-offset:2px;}
+.mobile-actions {margin-top:12px;}
+.connect4 {grid-template-columns:repeat(7,minmax(0,1fr));}
+.connect4 .cell {min-height:0;}
+@media (max-width:480px) {
+  .workspace .brand {padding-bottom:12px;gap:8px;}
+  .brand-mark {flex-shrink:0;}
+  .hero {padding:20px 14px;margin:14px 0;}
+  .panel {padding:12px;}
+  .scores {gap:8px;}
+  .scores>div {padding:8px;}
+  .board {gap:6px;padding:6px;}
+  .connect4 {gap:3px;padding:4px;}
+  .arabicKeys {gap:4px;grid-template-columns:repeat(7,minmax(0,1fr));}
+  .arabicKeys button {min-height:46px;margin:0;padding:4px 0;}
+  .wordslots span {min-width:22px;height:42px;font-size:1.15rem;}
+  .stock button {min-height:72px;}
+  .escape-scene {padding:6px;}
+  .room-hotspots {position:static;padding:6px;align-items:stretch;}
+  .room-hotspots button {min-height:72px;}
+  .room-hotspots svg {max-width:52px;}
+  .escape-room .adventure-map li {flex-basis:72px;}
+}
+@media (max-width:350px) {
+  .game-picker {gap:6px;}
+  .game-card {min-height:116px;}
+  .brand-edition {display:none;}
+  .panel {padding:9px;}
+  .arabicKeys {grid-template-columns:repeat(6,minmax(0,1fr));}
+  .escape-room {padding:10px;}
+}
