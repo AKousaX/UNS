@@ -1,0 +1,38 @@
+/* Light, theme-aware controls surround the original illustrated night scene. */
+.workspace.playing .escape-room {background:transparent;color:var(--ink);padding:0;margin:12px 0;display:grid;gap:12px;text-align:right;}
+.escape-room h2 {margin:0;font-size:1.2rem;}
+.escape-room h3 {font-size:1rem;margin:0 0 8px;}
+.escape-room :is(.escape-story,.coop-progress,.escape-inventory,.escape-clue,.escape-lock-card,.adventure-achievements) {background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:14px;margin:0;min-width:0;}
+.escape-room summary {cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:650;color:var(--rose);list-style:none;padding:0;}
+.escape-room summary::-webkit-details-marker {display:none;}
+.escape-room summary::after {content:'＋';font-size:18px;}
+.escape-room details[open] summary::after {content:'−';}
+.escape-room .escape-progress,.escape-room .escape-stats {margin:0;font-size:13px;color:var(--muted);}
+.escape-room progress {height:8px;accent-color:var(--rose);width:100%;}
+.escape-room .adventure-map {gap:6px;}
+.escape-room .adventure-map li {border-color:var(--line);background:var(--paper);color:var(--ink);}
+.escape-room .adventure-map .current {outline-color:var(--rose);color:var(--rose);}
+.escape-room .coop-players>div,.escape-room .escape-tool-grid>div {background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px;}
+.escape-room .coop-players li {color:var(--muted);}
+.escape-room .coop-players li.done {color:var(--sage);font-weight:600;}
+.escape-room .escape-scene {margin:0;padding:12px;border-radius:22px;background:#30263e;color:#f5e5c7;}
+.escape-room .escape-instruction {min-height:0;line-height:1.6;margin:6px 0 12px;}
+.escape-room .room-art {border-radius:16px;}
+.escape-room .room-hotspots button {min-height:70px;}
+.escape-room .room-hotspots button[aria-pressed=true] {outline:2px solid #f5d399;outline-offset:-2px;}
+.escape-room .escape-inspection {text-align:right;}
+.escape-room :is(.escape-inventory,.escape-clue,.escape-lock-card,.role-switch) button {background:var(--surface);color:var(--rose);border:1px solid var(--line);border-radius:12px;min-height:44px;margin:0;white-space:normal;}
+.escape-room .role-switch button[aria-pressed=true] {background:var(--selected);border-color:var(--rose);}
+.escape-room .escape-lock {margin:0;gap:8px;align-items:stretch;}
+.escape-room .escape-lock input {background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;min-height:48px;margin:0;font-size:18px;}
+.workspace .escape-room .escape-lock .primary {background:var(--rose);color:white;}
+.escape-room .escape-lock:has(.visual-lock) {grid-template-columns:1fr;}
+.escape-room .escape-lock-note {color:var(--muted);margin:8px 0;}
+.escape-room .escape-hint-button {width:100%;margin-top:10px!important;}
+.escape-room .escape-hint-text {background:var(--sand);color:var(--ink);border-radius:12px;padding:12px;margin:10px 0 0;}
+.escape-room button:disabled {opacity:.55;}
+.escape-room :is(button,input,summary):focus-visible {outline:2px solid var(--focus);outline-offset:2px;}
+.escape-room .escape-scene :is(button,input):focus-visible {outline-color:#f5d399;}
+@media(max-width:360px){.escape-room .escape-scene{padding:8px}.escape-room .room-hotspots span{font-size:10px}.escape-room .escape-tool-grid>div{padding:6px}.escape-room .escape-tool-grid button{font-size:12px;padding:5px}}
+@media(prefers-reduced-motion:reduce){.escape-room *{transition:none!important;animation:none!important}}
+[data-motion=off] .escape-room *{transition:none!important;animation:none!important}

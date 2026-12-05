@@ -11,7 +11,7 @@ npm run dev
 ## اللعب عبر الإنترنت
 1. افتح https://console.firebase.google.com وأنشئ مشروعاً وخدمة Web App.
 2. فعّل Authentication > Sign-in method > Email/Password. أنشئ حسابين فقط من Users (لك ولزوجتك)، بكلمتي مرور مختلفتين. انسخ UID لكل حساب.
-3. أنشئ Cloud Firestore في Production mode. افتح Rules وانسخ firestore.rules بعد استبدال REPLACE_UID_1 و REPLACE_UID_2 بالقيم الحقيقية، ثم Publish. لا تستخدم قواعد مفتوحة.
+3. أنشئ Cloud Firestore في Production mode. افتح Rules وانسخ firestore.rules.template بعد استبدال REPLACE_UID_1 و REPLACE_UID_2 بالقيم الحقيقية، ثم Publish. لا تستخدم قواعد مفتوحة.
 4. انسخ .env.example إلى .env.local وضع قيم Firebase Web App config. أعد تشغيل Vite. أضف نطاق GitHub Pages إلى Authentication > Settings > Authorized domains إن لزم.
 5. سجّل الدخول بحسابك وأنشئ غرفة، وانسخ رابطها. افتح الرابط على هاتف زوجتك وسجّل الدخول بحسابها ثم اضغط انضمام. لا تشارك كلمات المرور في المستودع.
 
@@ -86,5 +86,11 @@ Renamed Experience.tsx to ExperienceUI.tsx to avoid case-insensitive module reso
 ## v1.5.0 — Together Online (validation candidate)
 - After refreshing, activate online mode again; Firebase Auth restores the account and the last confirmed room is reopened from account-scoped local storage. An explicit invitation URL takes precedence and requires joining manually. Leaving clears the saved room.
 - Browser offline events and Firestore snapshot metadata gate online actions. Existing revision transactions reject stale moves. The status describes this device's synchronization, not partner presence. No offline move queue.
-- Publish the updated firestore.rules with your two real UIDs. Rules validate document shape, size, revision and server timestamp; game JSON is still trusted client data, not server-validated gameplay.
+- Use firestore.rules.template as the authoritative template. Generate local firestore.rules with npm run rules:prepare from the matching local firestore.test.rules; verify deployed rules separately before publishing. Rules validate document shape, size, revision and server timestamp; game JSON is still trusted client data, not server-validated gameplay.
 - 25 unit tests passed on Node 22.16. Production build and live Firebase are not verified here. Test with two distinct accounts: join by link, play each game, refresh both devices, disconnect/reconnect, attempt simultaneous moves, leave and rejoin. Test rejected unauthorized account and malformed writes before deployment.
+
+## v1.7.7
+Shared cooperation progress and role-specific guidance based on confirmed game state. No Firebase schema changes.
+
+## v1.7.8 — Adventure Generator
+New adventures use adventureVersion 1 to shuffle the three original SVG rooms and eight puzzle kinds deterministically. Six story variants and seeded narrative events are available. Old saves retain their original route and puzzle order. Update both clients before starting a new adventure. No Firebase schema changes. Narrative events are decorative; role-specific mechanics and new room art are not included.

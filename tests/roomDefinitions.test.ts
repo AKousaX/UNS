@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {glassGarden} from '../src/roomDefinitions.ts';import {existsSync} from 'node:fs';
+test('garden image and normalized hotspots are valid',()=>{assert.ok(existsSync('public/'+glassGarden.image));assert.equal(glassGarden.spots.length,3);for(const s of glassGarden.spots){assert.ok(s.x>=0&&s.y>=0&&s.width>0&&s.height>0&&s.x+s.width<=100&&s.y+s.height<=100);}});

@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {presenceStatus,EXPIRY_MS} from '../src/presence.ts';
+test('presence requires confirmed server data and expires',()=>{const now=500000;assert.equal(presenceStatus(now,now,false),'unknown');assert.equal(presenceStatus(now,now,true),'active');assert.equal(presenceStatus(now-EXPIRY_MS-1,now,true),'inactive');assert.equal(presenceStatus(null,now,true),'inactive');assert.equal(presenceStatus(now+31000,now,true),'inactive');});

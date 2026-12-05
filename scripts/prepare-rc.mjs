@@ -1,0 +1,15 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+const pkg = JSON.parse(readFileSync('package.json','utf8'));
+if (pkg.name !== 'uns' || !['2.0.8-alpha.4','2.0.8-rc.1'].includes(pkg.version)) throw Error('Unexpected project/version');
+if (!pkg.devDependencies?.['@firebase/rules-unit-testing']) throw Error('Install security testing dependency first');
+const lock = JSON.parse(readFileSync('package-lock.json','utf8'));
+if (!lock.packages?.['']) throw Error('Unexpected lockfile format');
+pkg.version = lock.version = lock.packages[''].version = '2.0.8-rc.1';
+pkg.scripts['test:security'] = 'firebase emulators:exec --only firestore --project demo-uns --config firebase.test.json "node --test tests/security/firestore.test.mjs"';
+writeFileSync('package.json',JSON.stringify(pkg,null,2)+'\n');
+writeFileSync('package-lock.json',JSON.stringify(lock,null,2)+'\n');
+const ignore = readFileSync('.gitignore','utf8');
+const patterns = ['/firestore.test.rules','/firestore-debug.log','/firebase-debug.log','/firebase-debug.*.log','/ui-debug.log'];
+const missing = patterns.filter(p=>!ignore.split(/\r?\n/).includes(p));
+if(missing.length) writeFileSync('.gitignore',ignore.trimEnd()+'\n'+missing.join('\n')+'\n');
+console.log('RC 1 prepared; existing dependencies retained.');

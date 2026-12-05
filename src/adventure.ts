@@ -1,5 +1,9 @@
+import {roomIndex,shuffled} from './generator.ts';
 import {rooms,stages,type EscapeState} from './escape.ts';
 const stories=[{title:'رسالة تحت ضوء القمر',intro:'رسالة غامضة تقودكما إلى سر قديم. افتحا الأقفال معاً.',ending:'وجدتما الرسالة: أجمل مغامرة هي التي تجمعكما.'},{title:'حديقة الأمنيات',intro:'اختفت أمنية من الحديقة. اجمعا الأدلة لاستعادتها.',ending:'عادت الأمنية إلى مكانها، وبقيت ذكرى جميلة لكما.'},{title:'سر النجمة الذهبية',intro:'تتبعا أثر النجمة بين الغرف وافتحا الأبواب.',ending:'أضاءت النجمة طريقكما إلى مغامرة جديدة.'}];
-export function adventure(s:EscapeState){return stories[s.seed%stories.length];}
-export function route(s:EscapeState){return Array.from({length:stages[s.difficulty]},(_,i)=>({name:rooms[i%rooms.length].name,status:i<s.stage?'done':i===s.stage?'current':'locked'}));}
+const newStories=[...stories,{title:'مفتاح الفجر',intro:'ابحثا عن المفتاح قبل أن تشرق الشمس.',ending:'فتح المفتاح باب الفجر، وبدأ يوم جديد معاً.'},{title:'أثر الفراشة',intro:'تتبعا أثر الفراشة عبر الغرف.',ending:'وجدتما الفراشة وأطلقتما سراحها معاً.'},{title:'صندوق الذكريات',intro:'استعيدا أسرار صندوق الذكريات.',ending:'أصبح الصندوق ذكرى جديدة من رحلتكما.'}];
+export function adventure(s:EscapeState){return s.adventureVersion===1?newStories[s.seed%newStories.length]:stories[s.seed%stories.length];}
+const events=['ظهرت علامة غامضة قرب الباب.','وجدتما أثراً يقود إلى الدليل التالي.','أضاء القفل عند اقترابكما.','همسة خافتة تدعوكما للتعاون.','تنتظركما رسالة خلف الباب.','تغير لون الضوء في الغرفة.','اقتربتما من نهاية السر.'];
+export function stageEvent(s:EscapeState){return s.adventureVersion===1?events[shuffled(events.length,s.seed,37)[s.stage%events.length]]:null;}
+export function route(s:EscapeState){return Array.from({length:stages[s.difficulty]},(_,i)=>({name:rooms[roomIndex(s.seed,i,s.adventureVersion)].name,status:i<s.stage?'done':i===s.stage?'current':'locked'}));}
 export function achievements(s:EscapeState){return [ ...(s.complete?['قلبان وفريق واحد']:[]), ...(s.complete&&s.attempts===0?['دقة مثالية']:[]), ...(s.complete&&s.hints===0?['بلا تلميحات']:[]) ];}

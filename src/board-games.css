@@ -1,0 +1,20 @@
+/* Scoped board-game presentation; no game or network state changes. */
+:is(.mode-classic,.mode-infinite,.mode-gobblet) .board{max-width:400px;margin:12px auto 18px;background:#d8c9b6;padding:10px;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+:is(.mode-classic,.mode-infinite,.mode-gobblet) .cell{background:#f9f4eb;border:1px solid #cdbea9;min-height:0;position:relative}
+:is(.mode-classic,.mode-infinite,.mode-gobblet) .cell:empty::after{content:'';width:5px;height:5px;border-radius:50%;background:#c9b9a5}
+:is(.mode-classic,.mode-infinite,.mode-gobblet) .cell:disabled{opacity:1}
+:is(.mode-classic,.mode-infinite,.mode-gobblet) .winning{background:#e5d3ae;outline:2px solid #967345;outline-offset:-3px}
+:is(.mode-classic,.mode-infinite,.mode-gobblet) .scores>div{padding:8px;margin:4px 0;gap:2px;grid-template-columns:auto 1fr auto;align-items:center;text-align:start}
+:is(.mode-classic,.mode-infinite,.mode-gobblet) .scores .symbol{font-size:24px}
+.board-token{display:block;aspect-ratio:1;animation:pop .2s ease-out;pointer-events:none;position:relative}
+.board-token svg{display:block;width:100%;height:100%}
+.token-1{width:36%}.token-2{width:60%}.token-3{width:84%}
+.stock{max-width:400px;margin:0 auto;direction:ltr;gap:8px}
+.stock button{height:110px;grid-template-rows:66px auto;align-items:center;padding:6px;direction:rtl}
+.stock .board-token{width:var(--token-size);max-width:100%}.stock .token-1{--token-size:30px}.stock .token-2{--token-size:46px}.stock .token-3{--token-size:64px}
+.stock small{font-size:11px}.layers{font-size:10px;background:#faf7f2;border:1px solid #cdbea9;border-radius:8px;padding:1px 5px;color:#493b29;z-index:1}
+.token-fading{opacity:.48;outline:2px dashed #783f50;outline-offset:1px;border-radius:50%}
+.board-note{font-size:12px;color:var(--muted);margin:4px 0}
+[data-motion=off] .board-token{animation:none}
+@media(prefers-reduced-motion:reduce){.board-token{animation:none}}
+@media(max-width:380px){.stock button{height:96px;grid-template-rows:54px auto}.stock .token-3{--token-size:54px}.stock .token-2{--token-size:40px}.stock .token-1{--token-size:26px}}

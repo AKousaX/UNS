@@ -1,0 +1,43 @@
+/* Compact shared game shell; scene artwork remains unchanged. */
+.workspace.playing {max-width:560px;min-height:100dvh;padding-top:max(12px,env(safe-area-inset-top));}
+.game-header {letter-spacing:normal;color:var(--ink);gap:8px;}
+.game-toolbar {display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.workspace .game-toolbar button {display:flex;align-items:center;gap:6px;width:auto;padding:8px 12px;margin:0;background:var(--surface);color:var(--rose);border:1px solid var(--line);font-size:13px;}
+.game-toolbar svg {width:20px;height:20px;}
+.game-status {display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);}
+.game-status i {width:8px;height:8px;border-radius:50%;background:#a16b36;}
+.game-status.ready i {background:#478363;}
+.game-header h1 {margin:8px 0;font-size:clamp(22px,5vw,30px);line-height:1.4;}
+.room-waiting {background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:12px;margin:8px 0;}
+.room-waiting p {margin:0 0 6px;}
+.workspace.playing .scores {gap:10px;margin:8px 0;}
+.workspace.playing .scores>div {display:grid;grid-template-columns:1fr;justify-items:center;gap:3px;padding:10px;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;text-align:center;}
+.workspace.playing .scores strong {font-size:24px;line-height:1.2;}
+.workspace.playing .scores span {font-size:13px;}
+.workspace.playing .scores .symbol {font-size:24px;line-height:1.1;}
+.workspace.playing>h2 {margin:14px 0 8px;font-size:16px;color:var(--rose);}
+.workspace.playing:is(.mode-classic,.mode-infinite,.mode-gobblet) .board {width:100%;max-width:360px;padding:8px;gap:7px;border-radius:24px;}
+.workspace.playing:is(.mode-classic,.mode-infinite,.mode-gobblet) .cell {background:var(--surface);box-shadow:none;border-radius:16px;}
+.workspace.playing:is(.mode-classic,.mode-infinite,.mode-gobblet) .cell:empty::after {background:var(--rose);opacity:.28;}
+.workspace.playing:is(.mode-classic,.mode-infinite,.mode-gobblet) .cell.winning {background:var(--selected);}
+@media(max-width:480px){.workspace.playing .board:not(.connect4){max-width:min(360px,100%);}.workspace.playing .scores>div{padding:8px;}}
+
+/* XO collection: flat, theme-aware tokens and compact controls. */
+.workspace.playing:is(.mode-classic,.mode-infinite,.mode-gobblet) {--token-heart:var(--rose);--token-flower:var(--sage);}
+.board-token.token-owner-0 {color:var(--token-heart,var(--rose));}
+.board-token.token-owner-1 {color:var(--token-flower,var(--sage));}
+.workspace.playing:is(.mode-classic,.mode-infinite,.mode-gobblet) .board {background:var(--sand);border:1px solid var(--line);gap:8px;}
+.workspace.playing:is(.mode-classic,.mode-infinite,.mode-gobblet) .cell {border:1px solid var(--line);}
+.workspace.playing .scores .symbol.p0 {color:var(--rose);}
+.workspace.playing .scores .symbol.p1 {color:var(--sage);}
+.workspace.playing .scores>div.active {outline:2px solid var(--rose);outline-offset:-2px;}
+.workspace.playing .cell.winning {outline:3px solid var(--gold);outline-offset:-3px;}
+.workspace.playing .cell.selected {outline:3px solid var(--rose);outline-offset:-3px;}
+.workspace.playing .token-fading {opacity:.65;outline:2px dashed currentColor;outline-offset:1px;}
+.workspace.playing .stock button {background:var(--surface);border-color:var(--line);height:94px;min-height:84px;grid-template-rows:58px auto;margin:0;}
+.workspace.playing .stock button.selected {outline:2px solid var(--rose);outline-offset:-2px;}
+.workspace.playing .stock .token-3 {--token-size:56px;}
+.workspace.playing .stock small {color:var(--ink);font-size:11px;}
+.workspace.playing .layers {background:var(--surface);border-color:var(--line);color:var(--ink);bottom:3px;right:3px;}
+.workspace.playing .board-note {background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px;max-width:360px;margin:8px auto;}
+@media(max-width:380px){.workspace.playing .stock button{height:84px;grid-template-rows:48px auto;}.workspace.playing .stock .token-3{--token-size:48px;}}

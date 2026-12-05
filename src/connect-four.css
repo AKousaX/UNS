@@ -1,0 +1,41 @@
+.four-table{max-width:480px;margin:12px auto 18px;text-align:center;width:100%}
+.four-hint{font-size:12px;color:var(--muted);margin:8px 0}
+.four-frame{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:8px;background:#dfd0bc;border:1px solid #bba78e;border-radius:18px;box-shadow:0 6px 0 #bba78e;overflow:hidden}
+.four-frame .four-column{display:grid;grid-template-columns:1fr;gap:5px;padding:2px;background:transparent;border:0;border-radius:10px;margin:0;min-width:0;box-shadow:none;opacity:1;cursor:pointer}
+.four-frame .four-column:disabled{opacity:1;cursor:default}
+.four-frame .four-highlight{background:#f5e8d4}
+.four-arrow{height:20px;line-height:20px;color:#76572e;font-size:20px;visibility:hidden}
+.four-highlight .four-arrow,.four-column:focus-visible .four-arrow{visibility:visible}
+.four-hole{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:#faf7f2;box-shadow:inset 0 3px 4px #493b2940;min-width:0;position:relative}
+.four-disc{display:grid;place-items:center;width:92%;aspect-ratio:1;border-radius:50%;color:#faf7f2;font-size:clamp(12px,4vw,25px);box-shadow:inset 0 0 0 3px #ffffff38,0 2px 0 #0003;position:relative}
+.four-disc.owner-0{background:#783f50}.four-disc.owner-1{background:#587568}
+.four-win{outline:2px solid #967345;outline-offset:1px;background:#e5d3ae}.four-win .four-disc{box-shadow:inset 0 0 0 3px #e5d3ae}
+.four-drop{animation:four-drop .36s cubic-bezier(.45,.05,.85,.85) both;z-index:2}
+@keyframes four-drop{from{transform:translateY(var(--drop-distance))}to{transform:translateY(0)}}
+.four-stand{height:12px;margin:6px 8% 0;background:#bba78e;border-radius:0 0 8px 8px;border-top:3px solid #9d876d}
+[data-motion=off] .four-drop{animation:none}
+@media(prefers-reduced-motion:reduce){.four-drop{animation:none}}
+@media(max-width:380px){.four-frame{gap:2px;padding:5px}.four-frame .four-column{gap:3px;padding:1px}.four-disc{font-size:15px}}
+
+/* Theme-aware mobile board, independent of game state and transport. */
+.four-table{max-width:440px;margin:8px auto 16px}
+.four-frame{background:var(--sand);border:1px solid var(--line);border-radius:24px;padding:8px;gap:3px;box-shadow:0 5px 0 var(--line);overflow:hidden}
+.four-frame .four-column{gap:5px;padding:2px;min-height:44px;border-radius:12px;box-shadow:none}
+.four-frame .four-highlight{background:var(--selected)}
+.four-frame .four-column:focus-visible{outline:2px solid var(--rose);outline-offset:-2px}
+.four-arrow{display:grid;place-items:center;height:24px;color:var(--rose);visibility:visible;opacity:.65}
+.four-arrow svg{width:20px;height:20px}
+.four-column:disabled .four-arrow{opacity:.15}
+.four-highlight .four-arrow,.four-column:focus-visible .four-arrow{opacity:1}
+.four-hole{background:var(--surface);box-shadow:inset 0 2px 4px #00000012;border:1px solid var(--line)}
+.four-disc{width:94%;color:#fff;box-shadow:inset 0 0 0 2px #ffffff38,0 2px 0 #0002}
+.four-disc svg{width:72%;height:72%}
+.four-disc.owner-0{background:var(--rose)}
+.four-disc.owner-1{background:var(--sage)}
+.four-win{outline:2px solid var(--gold);outline-offset:1px;background:var(--selected)}
+.four-win .four-disc{box-shadow:inset 0 0 0 2px #fff}
+.four-stand{height:6px;margin:6px 12% 0;background:var(--line);border:0;border-radius:0 0 8px 8px}
+.four-drop{animation:four-drop .32s cubic-bezier(.45,.05,.85,.85) both}
+[data-motion=off] .four-drop{animation:none}
+@media(prefers-reduced-motion:reduce){.four-drop{animation:none}}
+@media(max-width:380px){.four-frame{padding:5px;gap:2px}.four-frame .four-column{gap:4px;padding:1px}}

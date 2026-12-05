@@ -1,0 +1,18 @@
+/* Bundled Arabic UI font; no external network request. */
+@font-face{font-family:"UNS Arabic UI";src:url("./assets/fonts/NotoSansArabicUI-Regular.woff2") format("woff2");font-weight:400 500;font-style:normal;font-display:swap}
+@font-face{font-family:"UNS Arabic UI";src:url("./assets/fonts/NotoSansArabicUI-Bold.woff2") format("woff2");font-weight:600 900;font-style:normal;font-display:swap}
+/* Shared mobile design tokens; all theme colors remain inherited. */
+:root{--ui-padding:16px;--ui-gap:16px;--ui-title:22px;--ui-section:18px;--ui-body:15px;--ui-secondary:13px;--ui-icon:22px;--ui-touch:44px;--ui-card:20px;--ui-button:16px;--ui-font:"UNS Arabic UI",Tahoma,Arial,sans-serif}
+body,button,input,select{font-family:var(--ui-font)}
+.workspace.playing{padding-inline:var(--ui-padding);font-size:var(--ui-body)}
+.workspace.playing .game-header h1{font-size:var(--ui-title)}
+.workspace.playing .game-toolbar{direction:ltr}.game-status{direction:rtl}.game-toolbar>button:first-child svg{transform:none}
+.workspace.playing .fidelity-scores>div{min-height:112px;gap:7px}.workspace.playing .fidelity-scores span{font-size:var(--ui-body)}.workspace.playing .fidelity-scores strong{font-size:28px}.score-icon svg{width:28px;height:28px}
+.workspace.playing .game-actions{margin-top:8px;padding-top:var(--ui-gap)}.workspace .game-actions button{font-size:14px;min-height:64px}
+.workspace.playing .stock{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.workspace.playing .stock button{width:100%;min-height:104px;height:auto;grid-template-rows:64px auto}.stock small{white-space:nowrap;font-size:12px}
+.move-selector,.escape-sheet-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.workspace .move-selector button[aria-pressed=true]{background:var(--selected);border:2px solid var(--rose);color:var(--rose)}
+.workspace.playing .four-hole{box-shadow:none;border:1px solid var(--line);filter:none;background:var(--surface)}.workspace.playing .four-frame{box-shadow:0 4px 0 var(--line)}.four-arrow svg{width:22px;height:22px}.four-hint{font-size:var(--ui-secondary)}
+.workspace.playing .word-lives svg{width:28px;height:28px}.workspace.playing .word-experience .arabicKeys button{font-size:20px;min-height:var(--ui-touch)}.word-clue p{font-size:18px}
+.stage-segments{display:flex;gap:5px}.stage-segments span{flex:1;height:6px;border-radius:8px;background:var(--line)}.stage-segments .done,.stage-segments .current{background:var(--rose)}.stage-segments .current{opacity:.55}
+.bottom-sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,440px);max-width:100%;max-height:85dvh;overflow:auto;padding:0;border:0;border-radius:24px 24px 0 0;background:var(--surface);color:var(--ink);direction:rtl;box-shadow:0 -8px 40px #0002}.bottom-sheet::backdrop{background:#0006}.bottom-sheet>section{padding:20px 16px max(20px,env(safe-area-inset-bottom))}.bottom-sheet header{display:flex;align-items:center;justify-content:space-between;gap:12px}.bottom-sheet header h2{font-size:18px}.bottom-sheet header button{width:44px;min-height:44px;margin:0}.bottom-sheet button{min-height:44px}.bottom-sheet[open]{animation:sheet-in .2s ease-out}@keyframes sheet-in{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}[data-motion=off] .bottom-sheet{animation:none}@media(prefers-reduced-motion:reduce){.bottom-sheet{animation:none}}
+@media(max-width:350px){.workspace.playing{padding-inline:12px}.stock small{font-size:11px}.workspace.playing .word-experience .arabicKeys button{font-size:18px}}

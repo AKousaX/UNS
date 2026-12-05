@@ -6,7 +6,7 @@ export type Piece = {owner:Player;size:number;id:number};
 export type Game = {mode:Mode;board:Piece[][];turn:Player;winner:Player|'draw'|null;stock:number[][];scores:number[];serial:number;round:number;ply:number;word?:WordState;escape?:EscapeState};
 const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 export function fresh(mode:Mode,scores=[0,0],round=1,difficulty:Difficulty='medium'):Game{return {mode,board:Array.from({length:mode==='connect4'?42:9},()=>[]),turn:((round-1)%2) as Player,winner:null,stock:[[2,2,2],[2,2,2]],scores:[...scores],serial:0,round,ply:0,...(mode==='words'?{word:newWord(round)}:{}),...(mode==='escape'?{escape:newEscape(difficulty)}:{})};}
-export function top(g:Game,i:number){return g.board[i].at(-1);}
+export function top(g:Game,i:number){return g.board[i]?.at(-1);}
 export function move(g:Game,to:number,size=1,from:number|null=null):Game|null{
  if(g.mode==='escape'||g.mode==='words'||g.winner!==null||!Number.isInteger(to)||to<0||to>=(g.mode==='connect4'?42:9)||from===to)return null;
  const n:Game=JSON.parse(JSON.stringify(g));const p=g.turn;let piece:Piece;
@@ -34,6 +34,7 @@ export function move(g:Game,to:number,size=1,from:number|null=null):Game|null{
 }
 
 export function winningLine(g:Game,q:Player):number[]{
+ if(g.mode==='escape'||g.mode==='words')return [];
  if(g.mode!=='connect4')return lines.find(l=>l.every(i=>top(g,i)?.owner===q))??[];
  for(let r=0;r<6;r++)for(let c=0;c<7;c++)for(const [dr,dc] of [[0,1],[1,0],[1,1],[1,-1]]){
   const rr=r+3*dr,cc=c+3*dc;if(rr>=6||cc<0||cc>=7)continue;
