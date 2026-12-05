@@ -45,11 +45,65 @@ Do not regenerate it merely to rename it. A newly generated archive requires a n
 
 ## 3. Durable retention and hosted verification
 
-After reviewing the archive for public-only content, retain the exact candidate bytes as the asset `recovery.zip` in GitHub Release `uns-recovery-rc6`. Keep a separate local backup and independently recorded digest. Renaming a file does not change its hash; repacking does. Release assets can be replaced or deleted, so the digest is mandatory. Do not upload source archives containing private files. Keep the release until superseded by a separately audited recovery package.
+The audited recovery archive is retained as `recovery.zip` in GitHub Release `uns-recovery-rc6`.
 
-The normal Deploy UNS workflow downloads this release, verifies the pinned digest, and adds recovery assets after PWA generation. A missing or changed archive must fail the build. Test the normal workflow on develop and confirm the build succeeds and deploy is skipped. The recovery workflow is manually dispatched; GitHub requires its workflow file to exist on the default branch before dispatch is available. Plan a reviewed workflow-only integration on main if needed, without triggering a site deployment; do not merge the candidate merely to test dispatch. The current normal workflow triggers on main pushes, so a safe integration procedure must be established first.
+- Recovery files: 101
+- Archive size: 1,297,284 bytes
+- SHA-256: `a60d772e876830b86e745fa0682e668424fd1a842d194f833ed175ea8a1c8ead`
 
-When dispatch is available, run UNS Recovery with `release_tag=uns-recovery-rc6`, the independently recorded SHA-256 above, and `deploy=false`. Verify successful Ubuntu retrieval and extraction of all 101 files. Both Pages artifact upload and deployment must be skipped in this mode. Record run IDs and logs. Hosted verification remains pending until observed.
+Keep a separate local backup and independently recorded digest. Release assets can be replaced or deleted, so digest verification is mandatory. Never upload private credentials, account identifiers, environment files or QA data. Keep the release until superseded by a separately audited recovery package.
+
+### 3.1 Safe default-branch onboarding
+
+The following procedure was completed on 2026-12-05:
+
+1. Confirmed production baseline `0bf2e97` and candidate `00a95b5`.
+2. Disabled Deploy UNS (workflow ID `439424666`).
+3. Confirmed no running, queued, waiting or pending workflow runs.
+4. Created an isolated worktree from `origin/main`.
+5. Imported only the following audited files from RC 6:
+   - `.github/workflows/recovery.yml`
+   - `scripts/verify-recovery.py`
+   - `recovery/sw.js`
+6. Verified the local archive, all 101 recovery files and exact Git content equality with RC 6.
+7. Created infrastructure-only commit `9f2e2a6392b0256459759c2d6af043525c02f800`.
+8. Performed a dry-run push, followed by a normal fast-forward push to main.
+9. Confirmed Deploy UNS remained disabled and UNS Recovery became active.
+10. Confirmed no new deployment run was triggered.
+
+Do not merge the modern candidate merely to enable recovery dispatch. Never force-push main. Stop if unexpected changes or competing workflow runs are detected.
+
+### 3.2 Hosted verification evidence
+
+Normal workflow verification:
+
+- Run ID: `47499277570`
+- Branch: develop
+- Commit: `00a95b5cffd5911908752a0a5dc2cf6b29370642`
+- Build: success
+- Deployment: skipped
+
+Recovery workflow verification:
+
+- Run ID: `47541631971`
+- Workflow ID: `442164139`
+- Branch: main
+- Commit: `9f2e2a6392b0256459759c2d6af043525c02f800`
+- Runner: Ubuntu 26.04.1 LTS
+- Input: `deploy=false`
+- Archive retrieval: success
+- Archive and file verification: 101/101
+- Pages artifact upload: skipped
+- Deployment job: skipped
+- Overall conclusion: success
+
+Verification URL: https://github.com/AKousaX/UNS/actions/runs/47541631971
+
+For future verify-only checks, dispatch UNS Recovery on main with `release_tag=uns-recovery-rc6`, the trusted SHA-256 above and `deploy=false`. Confirm that all 101 files pass verification and both Pages upload and deployment are skipped.
+
+The normal Deploy UNS workflow downloads the retained release, verifies its pinned digest and adds recovery assets after PWA generation. Missing or modified recovery archives must fail the build.
+
+Keep Deploy UNS disabled until explicit release approval. A successful verify-only run is not proof of an actual recovery deployment.
 
 ## 4. Isolated browser rehearsal
 
@@ -75,6 +129,42 @@ Check live HTML and assets, `/UNS/sw.js`, notices, both authorized accounts, pau
 
 After fixing and approving the modern release, run normal deployment on main. Its build must verify the retained recovery archive and append the three recovery assets after generating the worker. Verify the deployment succeeded and both modern and recovery chunks return HTTP 200. Open recovery tabs can finish or abandon their rounds before reloading; normal modern worker activation may wait for old tabs to close. Confirm modern version, notices, both accounts, invitations, saved Escape progress, reconnect and offline navigation. Keep the recovery artifact and audit evidence.
 
-## 7. Remaining gates
+## 7. Release gate status
 
-Ubuntu verification of the real portable archive, hosted build permissions and workflow dispatch, durable release retention, independent browser/transaction rehearsal and live production checks remain required. Do not mark the release GO based on this document alone. The Firestore bundle size warning is a known observation, not evidence of a recovery failure.
+Verification recorded on 2026-12-05.
+
+### Completed checks
+
+- Durable recovery release retention.
+- Portable archive SHA-256 verification.
+- Verification of all 101 recovery files.
+- Ubuntu recovery verifier tests: 5 passed.
+- Invalid recovery fixtures: 18 rejected.
+- Functional tests: 67 passed.
+- Firebase emulator tests: 9 passed.
+- Independent browser and transaction recovery rehearsal.
+- Bidirectional lazy asset continuity.
+- Dependency security audits: zero reported vulnerabilities.
+- Hosted normal workflow verification.
+- Safe default-branch recovery workflow onboarding.
+- Hosted recovery verification with `deploy=false`.
+- Firebase production configuration: 6/6 operator-confirmed checks.
+- GitHub Actions production variable names: 4/4 confirmed.
+- Local RC 6 application against production Firebase: 13/13 operator-confirmed acceptance checks.
+
+### Remaining release gates
+
+- Independent final audit of the onboarding procedure and updated runbook.
+- Explicit operator GO decision.
+- Review of the final release commit and version metadata.
+- Controlled integration and deployment of the approved modern release.
+- Post-deployment verification on the actual GitHub Pages origin.
+- Mobile PWA installation and update verification where applicable.
+
+The local production Firebase acceptance test does not establish that the modern application has been deployed successfully.
+
+Actual production recovery deployment has not been performed. The recovery deployment procedure remains reserved for an approved recovery operation.
+
+The Firestore bundle size warning remains a known observation, not evidence of a recovery failure.
+
+Do not mark the release GO based on this document alone. Preserve the audit evidence and do not expose private account information.
