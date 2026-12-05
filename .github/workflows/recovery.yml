@@ -1,0 +1,54 @@
+name: UNS Recovery
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Release containing audited recovery.zip
+        required: true
+        type: string
+      sha256:
+        description: Independently recorded SHA-256 of recovery.zip
+        required: true
+        type: string
+      deploy:
+        description: Deploy verified recovery to Pages (main only)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Retrieve retained recovery
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          gh release download --repo "$GITHUB_REPOSITORY" --pattern recovery.zip -- "$RELEASE_TAG"
+      - name: Verify archive and every file
+        env:
+          EXPECTED: ${{ inputs.sha256 }}
+        run: python3 scripts/verify-recovery.py recovery.zip "$EXPECTED" verified-site
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && inputs.deploy == true
+        with:
+          path: verified-site
+  deploy:
+    if: github.ref == 'refs/heads/main' && inputs.deploy == true
+    needs: verify
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy verified recovery
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -7,12 +7,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 jobs:
   build:
@@ -42,6 +36,17 @@ jobs:
           VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
           VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
 
+      - name: Retrieve audited recovery archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download uns-recovery-rc6 --repo "$GITHUB_REPOSITORY" --pattern recovery.zip
+
+      - name: Verify retained recovery archive
+        run: python3 scripts/verify-recovery.py recovery.zip a60d772e876830b86e745fa0682e668424fd1a842d194f833ed175ea8a1c8ead verified-site
+
+      - name: Retain recovery assets after PWA generation
+        run: node scripts/retain-recovery-assets.mjs verified-site dist
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
 
@@ -53,6 +58,12 @@ jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
     needs: build
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
 
     environment:

@@ -25,3 +25,7 @@ firestore.rules
 # Local Firebase CLI state
 /.firebaserc
 /.firebase/
+
+# Python generated files
+__pycache__/
+*.py[cod]

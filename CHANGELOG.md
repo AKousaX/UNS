@@ -27,3 +27,7 @@
 
 ## 1.6.0–1.8.0 — UNS
 - First public release, visual identity and deterministic cooperative adventures.
+
+## 2.1.0-rc.4
+- Add scoped network-only recovery worker and rollback artifact preparation with SHA-256 manifest.
+- Require isolated browser rehearsal and verified baseline before release.
