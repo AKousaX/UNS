@@ -1,0 +1,48 @@
+/* RC presentation: flat settings, readable controls and compact responsive layout. */
+.rc-settings{display:grid;min-width:0}
+.sheet-body .rc-settings label{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--line);font-size:15px;padding:4px 0}
+.rc-settings input[role=switch]{appearance:none;flex:none;width:48px;height:28px;border-radius:20px;background:var(--line);position:relative;cursor:pointer;margin:8px 0}
+.rc-settings input[role=switch]::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:white}
+.rc-settings input[role=switch]:checked{background:var(--rose)}
+.rc-settings input[role=switch]:checked::after{left:23px}
+.rc-settings select{min-width:0;max-width:60%;min-height:44px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;font:inherit}
+.rc-settings :focus-visible,.rc-story-button:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.workspace.playing .adventure-tools{position:sticky;bottom:max(0px,env(safe-area-inset-bottom));z-index:2;border:1px solid var(--line);box-shadow:0 4px 16px #00000012}
+.rc-story-button{min-height:44px;width:100%;font-size:14px;white-space:normal}
+.workspace.playing .game-layout{min-width:0}
+@media(max-height:740px){.workspace.playing .game-header{margin-bottom:6px}.workspace.playing .game-layout{gap:6px}.workspace.playing .word-layout .word-experience{gap:5px;padding:8px}.workspace.playing .game-actions button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.rc-settings *{transition:none!important}}
+
+/* Keep the dialog heading reachable while long content scrolls. */
+.workspace.playing dialog.bottom-sheet .sheet-content{box-sizing:border-box;max-width:100%}
+.workspace.playing dialog.bottom-sheet .sheet-header{position:sticky;top:0;z-index:1;background:var(--surface);padding-block:4px}
+.workspace.playing dialog.bottom-sheet :focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.workspace.playing dialog.bottom-sheet .sheet-body{overflow-wrap:anywhere}
+@media(max-width:360px){.sheet-body .rc-settings label{gap:8px;font-size:14px}.rc-settings select{max-width:55%}}
+
+/* Responsive QA: allow vertical scrolling rather than clipping controls. */
+.workspace.playing { box-sizing:border-box; width:100%; min-width:0; }
+.workspace.playing .game-layout { width:100%; min-width:0; flex-shrink:0; }
+.workspace.playing .game-actions { flex-shrink:0; }
+.workspace.playing .game-actions button { min-width:0; min-height:44px; overflow-wrap:anywhere; }
+.workspace.playing .word-experience { box-sizing:border-box; min-width:0; }
+.workspace.playing .word-experience .arabicKeys { box-sizing:border-box; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px; padding:4px; }
+.workspace.playing .word-experience .arabicKeys button { min-height:44px; }
+.workspace.playing .adventure-tools { box-sizing:border-box; max-width:100%; }
+.workspace.playing .adventure-tools button { overflow-wrap:anywhere; }
+@media(max-width:350px){
+ .workspace.playing .word-experience .arabicKeys { grid-template-columns:repeat(5,minmax(0,1fr)); }
+ .workspace.playing .game-layout .game-actions { gap:6px; }
+ .workspace.playing .game-toolbar { grid-template-columns:44px minmax(0,1fr) 44px; }
+ .workspace.playing .game-status { min-width:0; white-space:normal; }
+}
+@media(max-height:670px){
+ .workspace.playing .board-layout .fidelity-scores>div { min-height:68px; gap:3px; padding:6px; }
+ .workspace.playing .board-layout .board { width:min(100%,max(210px,42dvh)); }
+ .workspace.playing .four-table { width:min(100%,max(240px,46dvh)); }
+ .workspace.playing .game-layout .game-actions { padding-top:6px; }
+ .workspace.playing .game-actions button { min-height:44px; }
+ .workspace.playing.mode-gobblet .stock button { min-height:64px; grid-template-rows:34px auto; }
+ .workspace.playing.mode-gobblet .stock .token-3 { --token-size:34px; }
+}
+@media(prefers-reduced-motion:reduce){ .workspace.playing *, .workspace.playing *::before, .workspace.playing *::after { animation-duration:0.01ms!important; transition-duration:0.01ms!important; } }

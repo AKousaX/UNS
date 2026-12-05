@@ -4,7 +4,7 @@ const games: { id: Mode; name: string; subtitle: string; mark: string }[] = [
   { id: 'classic', name: 'ثلاثة على التوالي', subtitle: 'Classic XO', mark: '♡ ×' },
   { id: 'infinite', name: 'بلا نهاية', subtitle: 'Infinite XO', mark: '∞' },
   { id: 'gobblet', name: 'تحدي الأحجام', subtitle: 'Gobblet XO', mark: '◎' },
-  { id: 'connect4', name: 'أربعة متتالية', subtitle: 'Vier Gewinnt', mark: '⠿' },
+  { id: 'connect4', name: 'أربعة متتالية', subtitle: 'Connect Four', mark: '⠿' },
   { id: 'words', name: 'كلمات الحب', subtitle: 'Love Words', mark: 'أ ب' },
   { id: 'escape', name: 'الهروب معاً', subtitle: 'Escape Together', mark: '⚿' },
 ];

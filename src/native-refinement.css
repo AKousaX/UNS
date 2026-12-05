@@ -1,0 +1,24 @@
+/* Native refinement: presentation only, no game state changes. */
+.workspace.playing .game-toolbar{direction:rtl}
+.workspace.playing .game-header{margin-bottom:clamp(8px,2dvh,16px)}
+.workspace.playing .game-layout{gap:clamp(6px,1.3dvh,12px)}
+.workspace.playing .game-layout .game-actions{padding-top:8px;margin-top:auto}
+.workspace.playing .game-actions button{min-height:52px;gap:3px}
+.workspace.playing .game-layout>h2{margin:2px 0 4px}
+.workspace.playing .fidelity-scores{margin-bottom:4px}
+.workspace.playing .board-layout .fidelity-scores>div{min-height:clamp(76px,13dvh,112px)}
+.workspace.playing .board-layout .board{width:min(100%, max(240px, 44dvh));margin:0 auto}
+.workspace.playing .four-table{width:min(100%, max(270px, 48dvh));margin:0 auto}
+.workspace.playing .word-layout .word-experience{gap:7px;padding:10px}
+.workspace.playing .word-layout .word-clue{padding:8px}
+.workspace.playing .word-layout .word-experience .arabicKeys button{min-height:44px}
+.workspace.playing .word-layout .word-lives svg{width:24px;height:24px}
+.workspace.playing .word-layout .word-instruction,.workspace.playing .word-layout .lives-caption{margin:0}
+.workspace.playing .adventure-tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;background:var(--surface);padding:8px;border-radius:20px}
+.workspace.playing .adventure-tools button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:56px;padding:4px;margin:0;font-size:12px;background:transparent;color:var(--rose);border:0}
+.adventure-tools button span{font-size:23px;line-height:1}
+.escape-summary{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;font-size:14px}
+.escape-summary progress{grid-column:1/-1;width:100%;height:6px;accent-color:var(--rose)}
+.sheet-body .experience-settings,.sheet-body .option-rules{width:100%;margin:0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.sheet-body summary{cursor:pointer;font-size:15px;min-height:28px}.sheet-body label{min-height:44px;display:flex;align-items:center;gap:8px}.sheet-body .sheet-leave{color:#a04455}.sheet-body .sheet-resume{background:var(--selected);color:var(--rose)}
+@media(max-height:740px){.workspace.playing{padding-top:10px;padding-bottom:max(12px,env(safe-area-inset-bottom))}.workspace.playing .game-header h1{margin-top:5px}.workspace.playing .board-layout .fidelity-scores>div{gap:3px;padding:6px}.workspace.playing .board-layout .fidelity-scores strong{font-size:22px}.workspace.playing .board-layout .score-icon svg{width:22px;height:22px}}

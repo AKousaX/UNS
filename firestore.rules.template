@@ -1,0 +1,161 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Authorized accounts
+    function allowed() {
+      return request.auth != null &&
+        request.auth.uid in [
+          'REPLACE_UID_1',
+          'REPLACE_UID_2'
+        ];
+    }
+
+    // Validate game room
+    function validRoom() {
+      let d = request.resource.data;
+
+      return d.keys().hasAll([
+        'players', 'state', 'revision', 'updated'
+      ])
+      && d.keys().hasOnly([
+        'players', 'state', 'revision', 'updated'
+      ])
+      && d.players is list
+      && d.players.size() >= 1
+      && d.players.size() <= 2
+      && d.state is string
+      && d.state.size() <= 100000
+      && d.revision is int
+      && d.revision >= 0
+      && d.updated == request.time;
+    }
+
+    // Game rooms
+    match /rooms/{id} {
+
+      allow get: if allowed();
+      allow list, delete: if false;
+
+      allow create: if allowed()
+        && validRoom()
+        && request.resource.data.players == [request.auth.uid]
+        && request.resource.data.revision == 0;
+
+      allow update: if allowed() && validRoom() && (
+        (
+          resource.data.players.size() == 2
+          && request.auth.uid in resource.data.players
+          && request.resource.data.players == resource.data.players
+          && request.resource.data.revision == resource.data.revision + 1
+        ) || (
+          resource.data.players.size() == 1
+          && !(request.auth.uid in resource.data.players)
+          && request.resource.data.players == [
+            resource.data.players[0],
+            request.auth.uid
+          ]
+          && request.resource.data.state == resource.data.state
+          && request.resource.data.revision == resource.data.revision
+        )
+      );
+    }
+
+    // Partner presence
+    match /presence/{uid} {
+
+      allow get, list: if allowed();
+
+      allow create, update: if allowed()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['lastSeen'])
+        && request.resource.data.lastSeen == request.time;
+
+      allow delete: if false;
+    }
+
+    // Multiplayer invitations
+    match /invitations/pair {
+
+      allow get: if allowed();
+      allow list, delete: if false;
+
+      function validInvite() {
+        let d = request.resource.data;
+
+        return d.keys().hasAll([
+          'roomId', 'sender', 'mode', 'status', 'created'
+        ])
+        && d.keys().hasOnly([
+          'roomId', 'sender', 'mode', 'status', 'created'
+        ])
+        && d.roomId is string
+        && d.roomId.matches('^[0-9a-f-]{36}$')
+        && d.mode in [
+          'classic',
+          'infinite',
+          'gobblet',
+          'connect4',
+          'words',
+          'escape'
+        ];
+      }
+
+      function newInvite() {
+        let d = request.resource.data;
+
+        return validInvite()
+          && d.sender == request.auth.uid
+          && d.status == 'pending'
+          && d.created == request.time
+          && getAfter(
+            /databases/$(database)/documents/rooms/$(d.roomId)
+          ).data.players == [request.auth.uid];
+      }
+
+      allow create: if allowed() && newInvite();
+
+      allow update: if allowed() && (
+        (
+          newInvite()
+          && (
+            resource.data.status != 'pending'
+            || request.time >= resource.data.created
+              + duration.value(5, 'm')
+          )
+        )
+        || (
+          validInvite()
+          && resource.data.status == 'pending'
+          && request.time < resource.data.created
+            + duration.value(5, 'm')
+          && request.resource.data.diff(resource.data)
+            .affectedKeys().hasOnly(['status'])
+          && (
+            (
+              request.auth.uid == resource.data.sender
+              && request.resource.data.status == 'cancelled'
+            )
+            || (
+              request.auth.uid != resource.data.sender
+              && (
+                request.resource.data.status == 'declined'
+                || (
+                  request.resource.data.status == 'accepted'
+                  && getAfter(
+                    /databases/$(database)/documents/rooms/$(resource.data.roomId)
+                  ).data.players == [
+                    resource.data.sender,
+                    request.auth.uid
+                  ]
+                )
+              )
+            )
+          )
+        )
+      );
+    }
+  }
+}

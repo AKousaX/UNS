@@ -1,0 +1,27 @@
+import { before, after, beforeEach, test } from 'node:test';
+import { readFileSync } from 'node:fs';
+import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
+import { doc, collection, getDoc, getDocs, setDoc, updateDoc, deleteDoc, serverTimestamp, writeBatch, Timestamp } from 'firebase/firestore';
+const rules = readFileSync('firestore.rules','utf8');
+const template = readFileSync('firestore.rules.template','utf8');
+const ids = [...rules.matchAll(/'([A-Za-z0-9]{28})'/g)].map(m=>m[1]);
+if(ids.length!==2 || new Set(ids).size!==2) throw Error('Expected exactly two authorized UIDs in local rules');
+if (rules.replace(ids[0],'REPLACE_UID_1').replace(ids[1],'REPLACE_UID_2').replace(/\r\n/g,'\n').trim() !== template.replace(/\r\n/g,'\n').trim()) throw Error('Release rules differ from template');
+const [a,b]=ids, outsider='unauthorized-test-user', room='12345678-1234-4234-8234-123456789abc';
+let env;
+const db = uid => uid ? env.authenticatedContext(uid).firestore() : env.unauthenticatedContext().firestore();
+const r = d=>doc(d,'rooms',room), p=(d,u)=>doc(d,'presence',u), i=d=>doc(d,'invitations','pair');
+const data=(players=[a],revision=0)=>({players,revision,state:'{}',updated:serverTimestamp()});
+const invite=()=>({roomId:room,sender:a,mode:'classic',status:'pending',created:serverTimestamp()});
+before(async()=>{if(!process.env.FIRESTORE_EMULATOR_HOST) throw Error('Emulator required'); env=await initializeTestEnvironment({projectId:'demo-uns',firestore:{host:'127.0.0.1',port:8080,rules}});});
+after(async()=>{await env?.cleanup();});
+beforeEach(async()=>{await env.clearFirestore();});
+async function seed(players=[a],expired=false){await env.withSecurityRulesDisabled(async c=>{const d=c.firestore(); await setDoc(r(d),data(players)); await setDoc(i(d),{...invite(),created:Timestamp.fromMillis(Date.now()-(expired?360000:0))});});}
+for(const uid of [null,outsider]) test(`deny ${uid?'third account':'anonymous'}`,async()=>{await seed();const d=db(uid);for(const ref of [r(d),p(d,a),i(d)]) await assertFails(getDoc(ref));await assertFails(getDocs(collection(d,'presence')));await assertFails(setDoc(r(d),data([uid??'anonymous'])));await assertFails(setDoc(p(d,uid??'anonymous'),{lastSeen:serverTimestamp()}));await assertFails(updateDoc(i(d),{status:'declined'}));});
+test('authorized room creation and reads; no listing or deletion',async()=>{const d=db(a);await assertSucceeds(setDoc(r(d),data()));await assertSucceeds(getDoc(r(db(b))));await assertFails(getDocs(collection(d,'rooms')));await assertFails(deleteDoc(r(d)));});
+test('join and revision guard',async()=>{await seed();await assertSucceeds(updateDoc(r(db(b)),data([a,b])));await assertFails(updateDoc(r(db(a)),data([a,b])));await assertSucceeds(updateDoc(r(db(a)),data([a,b],1)));await assertFails(updateDoc(r(db(a)),data([b,a],2)));});
+test('presence ownership and shape',async()=>{const d=db(a);await assertSucceeds(setDoc(p(d,a),{lastSeen:serverTimestamp()}));await assertSucceeds(getDocs(collection(db(b),'presence')));await assertFails(setDoc(p(d,b),{lastSeen:serverTimestamp()}));await assertFails(setDoc(p(d,a),{lastSeen:serverTimestamp(),extra:true}));await assertFails(deleteDoc(p(d,a)));});
+test('atomic invite creation and acceptance',async()=>{const d=db(a), batch=writeBatch(d);batch.set(r(d),data());batch.set(i(d),invite());await assertSucceeds(batch.commit());await assertFails(updateDoc(i(d),{status:'accepted'}));const e=db(b);await assertFails(updateDoc(i(e),{status:'accepted'}));const join=writeBatch(e);join.update(r(e),data([a,b]));join.update(i(e),{status:'accepted'});await assertSucceeds(join.commit());});
+test('expired invite cannot be accepted or declined',async()=>{await seed([a,b],true);await assertFails(updateDoc(i(db(b)),{status:'accepted'}));await assertFails(updateDoc(i(db(b)),{status:'declined'}));});
+test('only sender cancels and recipient declines',async()=>{await seed();await assertFails(updateDoc(i(db(b)),{status:'cancelled'}));await assertFails(updateDoc(i(db(a)),{status:'declined'}));await assertSucceeds(updateDoc(i(db(a)),{status:'cancelled'}));});
+test('recipient can decline',async()=>{await seed();await assertSucceeds(updateDoc(i(db(b)),{status:'declined'}));});

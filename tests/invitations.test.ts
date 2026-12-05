@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {invitationAction,type Invitation} from '../src/invitations.ts';
+test('invitation actions depend on role, status and expiry',()=>{const i:Invitation={roomId:'x',sender:'a',mode:'classic',status:'pending',created:1000};assert.equal(invitationAction(i,'a',1000),'cancel');assert.equal(invitationAction(i,'b',1000),'respond');assert.equal(invitationAction(i,'b',301000),'none');assert.equal(invitationAction({...i,status:'accepted'},'b',1000),'none');});

@@ -1,0 +1,13 @@
+/* Respect physical screen edges in standalone mode, including landscape. */
+@media (display-mode: standalone) {
+  main.workspace, main.workspace.playing, main.workspace.playing.mode-escape {
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  main.workspace.lobby { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+  .native-nav { left: max(16px, env(safe-area-inset-left), calc((100vw - 620px)/2)); right: max(16px, env(safe-area-inset-right), calc((100vw - 620px)/2)); }
+}
+.pwa-recovery { display: grid; align-content: center; gap: 16px; min-height: 100dvh; }
+.pwa-recovery button { min-height: 44px; }

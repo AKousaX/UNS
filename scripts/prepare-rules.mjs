@@ -1,0 +1,10 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+const template = readFileSync('firestore.rules.template', 'utf8');
+const current = readFileSync('firestore.test.rules', 'utf8');
+const ids = [...current.matchAll(/'([A-Za-z0-9]{28})'/g)].map(m => m[1]);
+if (ids.length !== 2 || new Set(ids).size !== 2) throw Error('Expected two distinct local UIDs');
+const candidate = template.replace('REPLACE_UID_1', ids[0]).replace('REPLACE_UID_2', ids[1]);
+const normalize = s => s.replace(/\r\n/g, '\n').trim();
+if (normalize(candidate) !== normalize(current)) throw Error('Local test rules differ from template; review manually before proceeding');
+writeFileSync('firestore.rules', candidate);
+console.log('Local release rules generated; no deployment performed.');

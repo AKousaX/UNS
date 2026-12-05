@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {gardenPuzzle} from '../src/gardenPuzzles.ts';import {newEscape,puzzle} from '../src/escape.ts';
+test('garden variants match their instructions',()=>{assert.deepEqual([0,1,2,3,4].map(k=>gardenPuzzle(k,2,3,4,[2,0,1]).answer),['9','10','432','423','342']);});
+test('garden puzzles deterministic and split between players',()=>{for(let seed=0;seed<500;seed++){const s=newEscape('hard',seed);const p=puzzle(s);assert.deepEqual(p,puzzle(s));assert.equal(p.clues.length,2);assert.match(p.answer,/^\d{1,3}$/);assert.notEqual(p.clues[0],p.clues[1]);}});

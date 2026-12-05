@@ -1,0 +1,22 @@
+/* Layout-specific composition. Keep dialog rules isolated from toolbar controls. */
+.workspace.playing .game-layout{display:flex;flex-direction:column;flex:1;min-width:0;gap:8px}
+.workspace.playing .game-layout>h2{font-size:16px;margin:4px 0 8px;color:var(--rose)}
+.workspace.playing .game-layout .game-actions{margin-top:auto;padding-top:12px}
+.workspace.playing .word-layout .fidelity-scores>div,.workspace.playing.mode-gobblet .fidelity-scores>div{display:grid;grid-template-columns:24px minmax(0,1fr) auto;min-height:48px;padding:8px;gap:6px;align-items:center}
+.workspace.playing .word-layout .fidelity-scores strong,.workspace.playing.mode-gobblet .fidelity-scores strong{font-size:20px}
+.workspace.playing .word-layout .fidelity-scores span,.workspace.playing.mode-gobblet .fidelity-scores span{font-size:13px}
+.workspace.playing .word-layout .fidelity-scores svg,.workspace.playing.mode-gobblet .fidelity-scores svg{width:22px;height:22px}
+.workspace.playing.mode-gobblet .stock button{min-height:76px;grid-template-rows:42px auto;padding:4px}.workspace.playing.mode-gobblet .stock .token-3{--token-size:42px}.workspace.playing.mode-gobblet .stock .token-2{--token-size:32px}.workspace.playing.mode-gobblet .stock .token-1{--token-size:22px}
+.workspace.playing.mode-gobblet .board{margin:0 auto 4px;max-width:min(100%,360px)}.workspace.playing.mode-gobblet .hint{margin:0;font-size:13px}
+.workspace.playing .word-layout .word-experience{gap:8px;padding:12px}.workspace.playing .word-layout .word-clue{padding:10px}.workspace.playing .word-layout .word-footer{margin:0}
+.workspace.playing .adventure-layout .escape-room{gap:8px}.workspace.playing .adventure-layout .escape-partners>div{padding:8px}.workspace.playing .adventure-layout .escape-stats{margin:0}.workspace.playing .adventure-layout .escape-sheet-actions button{min-height:44px}
+.workspace.playing dialog.bottom-sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,440px);max-width:100%;max-height:85dvh;padding:0;overflow:auto;overscroll-behavior:contain;text-align:start;letter-spacing:normal;box-sizing:border-box}
+.workspace.playing dialog.bottom-sheet:not([open]){display:none}
+.workspace.playing dialog.bottom-sheet .sheet-content{display:block;width:100%;min-width:0;padding:16px 16px max(20px,env(safe-area-inset-bottom))}
+.sheet-content::before{content:'';display:block;width:36px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 12px}
+.workspace.playing dialog.bottom-sheet .sheet-header{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;letter-spacing:normal;margin:0 0 12px;color:var(--ink)}
+.workspace.playing dialog.bottom-sheet .sheet-header h2{flex:1;min-width:0;margin:0;font-size:18px}
+.workspace.playing dialog.bottom-sheet .sheet-header button{flex:0 0 44px;width:44px;height:44px;padding:0;margin:0;border-radius:50%;font-size:22px}
+.workspace.playing dialog.bottom-sheet .sheet-body{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0;width:100%}
+.workspace.playing dialog.bottom-sheet .sheet-body>button{width:100%;min-height:44px;margin:0;white-space:normal;overflow-wrap:normal;word-break:normal;font-size:15px}
+.workspace.playing .game-toolbar{direction:ltr}.workspace.playing .game-toolbar>button:first-child{order:0}.workspace.playing .game-toolbar>button:last-child{order:2}.workspace.playing .game-status{order:1}

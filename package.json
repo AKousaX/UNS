@@ -1,19 +1,27 @@
 {
   "name": "uns",
-  "version": "1.6.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "test": "node --experimental-strip-types --test tests/*.test.ts"
+    "build": "tsc --noEmit && vite build && node scripts/build-notices.mjs && node scripts/build-pwa.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "preview": "vite preview",
+    "bundle:report": "node scripts/bundle-report.mjs",
+    "test:security": "npm run rules:prepare && firebase emulators:exec --only firestore --project demo-uns --config firebase.test.json \"node --test tests/security/firestore.test.mjs\"",
+    "rules:prepare": "node scripts/prepare-rules.mjs",
+    "build:production": "node scripts/check-production-env.mjs && npm run build"
   },
   "dependencies": {
+    "@hugeicons/core-free-icons": "^4.4.0",
+    "@hugeicons/react": "^1.1.10",
     "firebase": "^13.4.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "typescript": "^5.8.0",

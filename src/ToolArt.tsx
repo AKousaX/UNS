@@ -1,0 +1,2 @@
+import type {Tool} from './inventory';
+export function ToolArt({tool}:{tool:Tool}){return <svg className="escape-tool-art" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#e5c28d" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">{tool==='key'?<><circle cx="21" cy="21" r="11"/><path d="M29 29L52 52M43 43l7-7M49 49l7-7"/></>:tool==='lens'?<><circle cx="25" cy="25" r="17" fill="#739e9133"/><path d="M37 37L54 54M16 24Q17 16 25 15"/></>:<><rect x="12" y="14" width="40" height="36" rx="8"/><path d="M20 32H44M20 26V38M44 26V38"/></>}</svg>}

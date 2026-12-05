@@ -2,3 +2,30 @@ node_modules/
 dist/
 .env.local
 firestore.rules
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*service-account*.json
+*firebase-adminsdk*.json
+
+/firestore.test.rules
+/firestore-debug.log
+/firebase-debug.log
+/firebase-debug.*.log
+/ui-debug.log
+
+# Local quality assurance artifacts
+/QA-RC1/
+/QA-RC2/
+/firestore.production.rules
+
+# Local Firebase CLI state
+/.firebaserc
+/.firebase/
+
+# Python generated files
+__pycache__/
+*.py[cod]
