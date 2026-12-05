@@ -2,7 +2,10 @@ import {readdir,readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 async function walk(dir){const entries=await readdir(dir,{withFileTypes:true});return (await Promise.all(entries.map(e=>e.isDirectory()?walk(join(dir,e.name)):[join(dir,e.name)]))).flat();}
-const files=(await walk('dist')).filter(f=>!f.endsWith('sw.js')&&!f.endsWith('.map')).sort();
+const files=(await walk('dist')).filter(f=>{
+ const path=f.replaceAll('\\','/').slice(5);
+ return !path.endsWith('sw.js')&&!path.endsWith('.map')&&!path.startsWith('licenses/')&&path!=='THIRD-PARTY-NOTICES.md';
+}).sort();
 const hash=createHash('sha256');for(const f of files){hash.update(f);hash.update(await readFile(f));}
 hash.update(await readFile(new URL(import.meta.url)));
 const version=hash.digest('hex').slice(0,16);

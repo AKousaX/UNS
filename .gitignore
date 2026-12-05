@@ -21,3 +21,7 @@ firestore.rules
 /QA-RC1/
 /QA-RC2/
 /firestore.production.rules
+
+# Local Firebase CLI state
+/.firebaserc
+/.firebase/

@@ -19,3 +19,18 @@ test('generated worker retains open-client shells and only evicts its own old sc
  await activate();assert.deepEqual(deleted,[]);windows=[];await activate();assert.deepEqual(deleted,[old]);
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('license documents remain published but are excluded from PWA precache',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'uns-pwa-notices-'));
+ try {
+  mkdirSync(join(dir,'dist/licenses'),{recursive:true});
+  writeFileSync(join(dir,'dist/index.html'),'app');
+  writeFileSync(join(dir,'dist/licenses/INDEX.txt'),'notice');
+  writeFileSync(join(dir,'dist/THIRD-PARTY-NOTICES.md'),'notice');
+  execFileSync(process.execPath,[fileURLToPath(new URL('../scripts/build-pwa.mjs',import.meta.url))],{cwd:dir});
+  const source=readFileSync(join(dir,'dist/sw.js'),'utf8');
+  assert.match(source,/const ASSETS=\["\.\/index\.html"\]/);
+  assert.equal(readFileSync(join(dir,'dist/licenses/INDEX.txt'),'utf8'),'notice');
+  assert.equal(readFileSync(join(dir,'dist/THIRD-PARTY-NOTICES.md'),'utf8'),'notice');
+ } finally {rmSync(dir,{recursive:true,force:true});}
+});
